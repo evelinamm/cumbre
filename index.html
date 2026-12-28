@@ -218,6 +218,12 @@ overflow-y:auto;
   .p3::before{background:linear-gradient(150deg,#23301f,#0d130b 70%);}
   .p4::before{background:linear-gradient(150deg,#2a2620,#12100c 70%);}
   .p5::before{background:linear-gradient(150deg,#3d3229,#151210 70%);}
+  .reelPoster.hasCover::before{
+    background-image:var(--cover);
+    background-size:cover;
+    background-position:var(--cpos);
+    inset:0;
+}
   .reelInfo .reelTitle{font-family:var(--serif);font-size:1.5rem;color:var(--foam);}
   .reelInfo .reelMeta{font-size:.78rem;letter-spacing:.06em;color:var(--ink-dim);margin-top:.35rem;}
   .reelInfo .reelEmotion{
@@ -727,11 +733,12 @@ const projects = [
     id:"p2", num:"02", cls:"p2", visible:true,
     title:"Silencio", type:"Campaña de concienciación sobre la contaminación acústica",
     emotion:"la calma", level:70,
-    posterModal:IMG_sil_rojo,
+    cover:IMG_sil_rojo,
     comic:[
-      {src:IMG_sil_azul, caption:"Segundo camino creativo — Silencio azul"},
+      {src:IMG_sil_rojo, caption:"Cartel principal — Silencio rojo"},
       {src:IMG_sil_marquesina, caption:"Soporte exterior — marquesina"},
-      {src:IMG_sil_pared, caption:"Soporte exterior — cartel en pared"}
+      {src:IMG_sil_pared, caption:"Soporte exterior — cartel en pared"},
+      {src:IMG_sil_azul, caption:"Segundo camino creativo — Silencio azul"}
     ],
     contexto:"El ruido se ha convertido en parte de nuestro día a día. En calles, plazas y zonas residenciales, muchas veces olvidamos que nuestros momentos de ocio también pueden interrumpir el descanso de quienes nos rodean.<br><br>De ahí nace Silencio: una propuesta para reivindicar algo tan sencillo, y a veces tan olvidado, como respetar la tranquilidad de los demás.",
     problema:"¿Cómo llamar la atención sobre un problema al que estamos tan acostumbrados que muchas veces ni siquiera percibimos?<br><br>La campaña busca invitar a la reflexión sobre el ruido innecesario en los espacios públicos y recordar que convivir también implica saber cuándo bajar el volumen.",
@@ -781,7 +788,7 @@ const visibleProjects = projects.filter(p => p.visible !== false);
 reelList.innerHTML = visibleProjects.map(p => `
   <div class="reelRow" data-id="${p.id}">
     <div class="reelNum">${p.num}</div>
-    <div class="reelPoster ${p.cls}"><div class="posterSweep"></div></div>
+    <div class="reelPoster ${p.cls}${p.cover ? ' hasCover' : ''}" ${p.cover ? `style="--cover:url('${p.cover}');--cpos:${p.coverPos || '50% 30%'}"` : ''}><div class="posterSweep"></div></div>
     <div class="reelInfo">
       <div class="reelTitle">${p.title}</div>
       <div class="reelMeta">${p.type}</div>
